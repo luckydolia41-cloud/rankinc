@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f8f8">
+  <title>Site Admin — Rank Inc.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="site-settings.js"></script>
+</head>
+<body class="admin-body">
+  <main class="admin-auth-gate" id="adminAuthGate">
+    <form class="admin-auth-card" id="adminLoginForm">
+      <a class="admin-auth-brand" href="index.html"><span class="admin-brand-mark">R</span><span><strong>Rank Inc.</strong><small>Website control panel</small></span></a>
+      <span class="admin-overline">SECURE ADMIN ACCESS</span>
+      <h1>Sign in to manage your website.</h1>
+      <p>Use the admin username and password configured for your website server.</p>
+      <label>Username<input name="username" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="admin-primary-button" type="submit" id="adminLoginButton">Sign in</button>
+      <span class="admin-auth-status" id="adminAuthStatus" role="status">Checking secure admin service…</span>
+      <a href="index.html">← Back to the website</a>
+    </form>
+  </main>
+  <div id="adminApp" class="admin-layout" hidden>
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="index.html"><span class="admin-brand-mark">R</span><span><strong>Rank Inc.</strong><small>Site control panel</small></span></a>
+      <nav class="admin-nav" aria-label="Admin sections">
+        <button type="button" class="active" data-admin-tab="overview"><span>◫</span> Overview</button>
+        <button type="button" data-admin-tab="settings"><span>⚙</span> Brand &amp; contact</button>
+        <button type="button" data-admin-tab="catalog"><span>▦</span> Product catalog</button>
+        <button type="button" data-admin-tab="charts"><span>▤</span> Size charts</button>
+        <button type="button" data-admin-tab="slides"><span>▧</span> Homepage slides</button>
+      </nav>
+      <div class="admin-sidebar-bottom"><span class="admin-live-dot"></span><span>Database connected</span></div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar"><div><span class="admin-overline">WEBSITE MANAGEMENT</span><h1 id="adminPageTitle">Overview</h1></div><div class="admin-topbar-actions"><a class="admin-view-site" href="index.html" target="_blank" rel="noopener noreferrer">View website <span aria-hidden="true">↗</span></a><button class="admin-view-site" type="button" id="adminLogoutButton">Sign out</button></div></header>
+      <div class="admin-storage-notice"><span aria-hidden="true">✓</span><p>Changes are saved to the website database and are shared with visitors. Keep a backup before making major catalog changes.</p><button type="button" id="exportBackup">Export backup</button><label class="admin-import-button">Import backup<input type="file" id="importBackup" accept="application/json,.json"></label></div>
+
+      <section class="admin-tab active" id="tab-overview" data-admin-panel="overview">
+        <div class="admin-welcome"><div><span class="admin-overline">GOOD TO SEE YOU</span><h2>Manage the details behind your website.</h2><p>Update your business information, product ranges, size charts and homepage slides from one place.</p></div><span class="welcome-art" aria-hidden="true">✳</span></div>
+        <div class="admin-stat-grid"><article class="admin-stat-card"><span>PRODUCT RANGES</span><strong id="rangeCount">0</strong><small>Categories shown on the site</small></article><article class="admin-stat-card"><span>PRODUCTS</span><strong id="productCount">0</strong><small>Items across all ranges</small></article><article class="admin-stat-card"><span>FEATURED ITEMS</span><strong id="featuredCount">0</strong><small>Homepage product cards</small></article></div>
+        <div class="admin-section-head"><div><span class="admin-overline">QUICK ACCESS</span><h2>What would you like to update?</h2></div></div>
+        <div class="admin-quick-grid"><button type="button" data-open-tab="settings"><span>◉</span><strong>Business details</strong><small>Name, logo, phone, WhatsApp and address</small><b>Open settings →</b></button><button type="button" data-open-tab="catalog"><span>▦</span><strong>Products &amp; ranges</strong><small>Add, edit or remove products and categories</small><b>Open catalog →</b></button><button type="button" data-open-tab="charts"><span>▤</span><strong>Size charts</strong><small>Add a chart photo to a product page</small><b>Manage charts →</b></button></div>
+      </section>
+
+      <section class="admin-tab" id="tab-settings" data-admin-panel="settings">
+        <div class="admin-section-head"><div><span class="admin-overline">YOUR BUSINESS</span><h2>Brand &amp; contact details</h2><p>These details appear throughout the site, including the header, footer and WhatsApp links.</p></div></div>
+        <form id="settingsForm" class="admin-form-card">
+          <div class="admin-form-section"><h3>Brand identity</h3><div class="admin-form-grid"><label>Business name<input name="brandName" required></label><label>Logo descriptor<input name="brandDescriptor"></label><label class="wide">Top-bar tagline<input name="tagline"></label><label class="wide">Logo image URL<input name="logoUrl" type="text" placeholder="https://…"><small>Or choose a logo file below.</small><input name="logoFile" id="logoFile" type="file" accept="image/*"></label></div><div class="admin-logo-preview" id="logoPreview"><span>Logo preview</span></div></div>
+          <div class="admin-form-section"><h3>Contact information</h3><div class="admin-form-grid"><label>Phone number<input name="phone" type="tel" required></label><label>WhatsApp number<input name="whatsapp" type="tel" required><small>Include country code, for example +91.</small></label><label>Email address<input name="email" type="email" required></label><label>City / location label<input name="city"></label></div></div>
+          <div class="admin-form-section"><h3>Business address</h3><div class="admin-form-grid"><label>Address line 1<input name="addressLine1"></label><label>Address line 2<input name="addressLine2"></label><label>Postal code<input name="postalCode"></label><label>Country<input name="country"></label><label class="wide">Map link<input name="mapsUrl" type="url" placeholder="https://maps.google.com/…"></label></div></div>
+          <div class="admin-form-footer"><span class="admin-save-status" id="settingsStatus" role="status"></span><button class="admin-primary-button" type="submit">Save business details</button></div>
+        </form>
+      </section>
+
+      <section class="admin-tab" id="tab-catalog" data-admin-panel="catalog">
+        <div class="admin-section-head"><div><span class="admin-overline">WHAT YOU OFFER</span><h2>Product catalog</h2><p>Organize your product ranges and manage the descriptions, photos and details shown to visitors.</p></div></div>
+        <div class="admin-catalog-toolbar"><label>Selected range<select id="categorySelect"></select></label><button type="button" class="admin-secondary-button" id="addCategoryButton">＋ Add range</button><button type="button" class="admin-secondary-button" id="editCategoryButton">Edit range details</button><button type="button" class="admin-primary-button" id="addProductButton">＋ Add product</button></div>
+        <div class="admin-catalog-layout"><aside class="admin-product-rail"><div class="admin-rail-heading"><span>PRODUCTS IN THIS RANGE</span><span id="catalogItemCount">0</span></div><div id="adminProductList" class="admin-product-list"></div></aside><div class="admin-editor-panel" id="catalogEditor"><div class="admin-empty-editor"><span>▦</span><h3>Select a product to edit</h3><p>Choose a product from this range or add a new one.</p></div></div></div>
+        <div class="admin-catalog-footer"><span class="admin-save-status" id="catalogStatus" role="status"></span><button type="button" class="admin-danger-button" id="deleteCategoryButton">Delete this range</button></div>
+      </section>
+
+      <section class="admin-tab" id="tab-charts" data-admin-panel="charts">
+        <div class="admin-section-head"><div><span class="admin-overline">PRODUCT INFORMATION</span><h2>Product size charts</h2><p>Add or replace a size-chart photo for an individual product. The photo appears on that product’s detail page.</p></div></div>
+        <div class="admin-form-card chart-admin-card"><div class="admin-form-grid"><label>Product range<select id="chartCategorySelect"></select></label><label>Product<select id="chartProductSelect"></select></label></div><div id="chartPreview" class="chart-preview"><div class="chart-preview-empty"><span>▤</span><p>No size chart photo saved for this product.</p></div></div><div class="chart-admin-actions"><label class="admin-primary-button chart-upload-button">＋ Add / replace size chart photo<input type="file" id="chartFile" accept="image/*"></label><button type="button" class="admin-danger-button" id="removeChartButton">Remove size chart</button><span class="admin-save-status" id="chartStatus" role="status"></span></div></div>
+      </section>
+
+      <section class="admin-tab" id="tab-slides" data-admin-panel="slides">
+        <div class="admin-section-head"><div><span class="admin-overline">HOMEPAGE PRESENTATION</span><h2>Homepage slides</h2><p>Change slide headings, copy, calls to action, and upload slide images. Add as many slides as you need.</p></div></div>
+        <article class="admin-slide-card"><div class="slide-card-icon">▧</div><div><span class="admin-overline">SLIDESHOW EDITOR</span><h3>Manage your homepage story</h3><p>Open the slide editor to add, reorder, edit or remove slides and update their images.</p><a class="admin-primary-button" href="index.html?manage-slides=1" target="_blank" rel="noopener noreferrer">Open slideshow editor <span aria-hidden="true">↗</span></a></div></article>
+      </section>
+
+      <footer class="admin-footer"><a href="index.html">← Back to the website</a><span>Rank Inc. website workspace</span></footer>
+    </main>
+  </div>
+  <script src="category-page.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4faf9">
+  <meta name="description" content="Explore Rank Inc. medical textile products and contact our team on WhatsApp.">
+  <title>Products — Rank Inc. Medical Textiles</title>
+  <link rel="preconnect" href="https://rankinc.in" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site-settings.js"></script>
+</head>
+<body data-category="ot-ward-linen">
+  <div class="topbar"><div class="wrap topbar-inner"><div class="topbar-details"><span>Medical textiles for care teams</span><a href="tel:+919811641315">+91 98116 41315</a><a href="mailto:rankindia05@gmail.com">rankindia05@gmail.com</a></div><span>New Delhi, India</span></div></div>
+  <div class="nav-shell"><div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Rank Inc. home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4.5c-4.2 5.2-8.7 9.4-8.7 15a8.7 8.7 0 0 0 17.4 0c0-5.6-4.5-9.8-8.7-15Z" stroke="currentColor" stroke-width="2.2"/><path d="M12.2 19.6c0 2.2 1.4 3.7 3.8 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="brand-name">RANK INC.<span>MEDICAL TEXTILES</span></span></a>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation"><a href="index.html">Home</a><a href="products.html" aria-current="page">Products</a><a href="about.html">About us</a><a href="contact.html">Contact</a></nav>
+    <a class="btn btn-primary" href="https://wa.me/919811641315?text=Hi%20Rank%20Inc.%2C%20I%27d%20like%20to%20know%20about%20your%20products." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+  </div></div>
+  <main id="categoryPage"></main>
+  <footer><div class="wrap"><div class="footer-main">
+    <div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4.5c-4.2 5.2-8.7 9.4-8.7 15a8.7 8.7 0 0 0 17.4 0c0-5.6-4.5-9.8-8.7-15Z" stroke="currentColor" stroke-width="2.2"/><path d="M12.2 19.6c0 2.2 1.4 3.7 3.8 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="brand-name">RANK INC.<span>MEDICAL TEXTILES</span></span></a><p>Medical apparel and textiles for hospitals, clinics and the people who care.</p></div>
+    <div class="footer-col"><h3>Explore</h3><a href="index.html">Home</a><a href="products.html">Products</a><a href="about.html">About us</a><a href="contact.html">Contact</a></div>
+    <div class="footer-col"><h3>Get in touch</h3><a href="tel:+919811641315">+91 98116 41315</a><a href="mailto:rankindia05@gmail.com">rankindia05@gmail.com</a><a href="https://wa.me/919811641315" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></div>
+    <div class="footer-col"><h3>Visit us</h3><p>K-214, Sector 5,<br>Bawana Industrial Area,<br>New Delhi — 110039</p></div>
+  </div><div class="footer-bottom"><p>© <span id="year">2026</span> Rank Inc. All rights reserved.</p><p>Medical textiles for better everyday care.</p></div></div></footer>
+  <a class="whatsapp-float" href="https://wa.me/919811641315?text=Hi%20Rank%20Inc.%2C%20I%27d%20like%20to%20know%20about%20your%20products." target="_blank" rel="noopener noreferrer" aria-label="Chat with Rank Inc. on WhatsApp"><span aria-hidden="true">◉</span><span>Chat with us</span></a>
+  <script>
+    const toggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    });
+    navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script src="category-page.js"></script>
+</body>
+</html>
